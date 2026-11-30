@@ -295,7 +295,7 @@
   <h2>Aufgaben</h2>
 
   <div class="aufgabe">
-    <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
+    <button class="vorlesen" type="button" aria-label="Vorlesen" data-ton="papier_geraet"></button>
     <label>
       <span class="text">A4 und A3 Papier im Kopiergerät nachfüllen</span>
       <input type="checkbox">
@@ -303,7 +303,7 @@
   </div>
 
   <div class="aufgabe">
-    <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
+    <button class="vorlesen" type="button" aria-label="Vorlesen" data-ton="regale"></button>
     <label>
       <span class="text">Ordnung in den Material-Regalen kontrollieren, bei Bedarf aufräumen und nachfüllen. </span>
       <input type="checkbox">
@@ -311,15 +311,15 @@
   </div>
 
   <div class="aufgabe">
-    <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
+    <button class="vorlesen" type="button" aria-label="Vorlesen" data-ton="tisch"></button>
     <label>
-      <span class="text">Tisch (neben dem Kopiergerät) aufräumen und abwischen. </span>
+      <span class="text">Tisch (neben dem Kopiergerät) aufräumen und Papier-Reste in den Mist-Kübel werfen. </span>
       <input type="checkbox">
     </label>
   </div>
 
   <div class="aufgabe">
-    <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
+    <button class="vorlesen" type="button" aria-label="Vorlesen" data-ton="laptop_aufgabe"></button>
     <label>
       <span class="text">Laptop/Tablett Schrank: kontrollieren, dass alle Geräte ordentlich eingeräumt und am Strom angesteckt sind.</span>
       <input type="checkbox">
@@ -327,20 +327,25 @@
   </div>
 
   <!-- ===== HILFE ===== -->
- <h2>Hilfe</h2>
+  <h2>Hilfe</h2>
 
   <div class="frage" data-bild="papier">
     <span class="text">Wo ist das Papier zum Nachfüllen?</span>
     <button class="vorlesen" type="button" aria-label="Vorlesen" data-ton="frage_papier"></button>
+  </div>
+  <div class="frage" data-bild="materiallager">
+    <span class="text">Was ist das Material-Lager?</span>
+    <button class="vorlesen" type="button" aria-label="Vorlesen" data-ton="frage_materiallager"></button>
   </div>
   <div class="frage" data-bild="kopierbereich">
     <span class="text">So soll der Kopierbereich aussehen.</span>
     <button class="vorlesen" type="button" aria-label="Vorlesen" data-ton="frage_kopierbereich"></button>
   </div>
   <div class="frage" data-bild="laptopschrank">
-    <span class="text">Wo ist der Laptop/Tablet Schrank?</span>
+    <span class="text">Was ist der Laptop/Tablet Schrank?</span>
     <button class="vorlesen" type="button" aria-label="Vorlesen" data-ton="frage_laptopschrank"></button>
   </div>
+  
 
   <footer>
     <button class="link" id="lehrer-link" type="button">Lehrer-Liste</button>
@@ -699,8 +704,21 @@ function neueRunde() {
      ============================================================ -->
 <script>
 var MEDIEN = {
-  // Noch keine Bilder oder Sprachaufnahmen. Beispiel:
-  // tabs: "data:image/jpeg;base64,...",
+  // Bilder für die Hilfe-Fragen (kommen später – Zeile einschalten: // am Anfang entfernen)
+  // papier: "Bilder/DATEINAME",
+  // materiallager: "Bilder/DATEINAME",
+  // kopierbereich: "Bilder/DATEINAME",
+  // laptopschrank: "Bilder/DATEINAME",
+  // Sprachaufnahmen für die Aufgaben
+  papier_geraet: "Ton/kopierbereich-6og-papier-geraet.mp3",
+  regale: "Ton/kopierbereich-6og-regale.mp3",
+  tisch: "Ton/kopierbereich-6og-tisch.mp3",
+  laptop_aufgabe: "Ton/kopierbereich-6og-laptopschrank.mp3",
+  // Sprachaufnahmen für die Hilfe-Fragen
+  frage_papier: "Ton/kopierbereich-6og-frage-papier.mp3",
+  frage_materiallager: "Ton/kopierbereich-6og-frage-materiallager.mp3",
+  frage_kopierbereich: "Ton/kopierbereich-6og-frage-kopierbereich.mp3",
+  frage_laptopschrank: "Ton/kopierbereich-6og-frage-laptopschrank.mp3",
 };
 </script>
 </body>

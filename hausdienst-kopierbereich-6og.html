@@ -305,7 +305,7 @@
   <div class="aufgabe">
     <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
     <label>
-      <span class="text">Ordnung im Papierregal kontrollieren, bei Bedarf aufräumen. A4 Papier ins Regal nachfüllen. Verpackung entsorgen.</span>
+      <span class="text">Ordnung in den Material-Regalen kontrollieren, bei Bedarf aufräumen und nachfüllen. </span>
       <input type="checkbox">
     </label>
   </div>
@@ -313,15 +313,7 @@
   <div class="aufgabe">
     <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
     <label>
-      <span class="text">Beim Gerätetisch und Materialschrank für Ordnung sorgen. Papierfutzel wegschmeißen.</span>
-      <input type="checkbox">
-    </label>
-  </div>
-
-  <div class="aufgabe">
-    <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
-    <label>
-      <span class="text">Tisch (neben dem Kopiergerät) aufräumen und abwischen</span>
+      <span class="text">Tisch (neben dem Kopiergerät) aufräumen und abwischen. </span>
       <input type="checkbox">
     </label>
   </div>
@@ -335,10 +327,20 @@
   </div>
 
   <!-- ===== HILFE ===== -->
-  <!-- Noch keine Hilfe-Fragen. Zum Einfügen: Überschrift und Fragen wieder einsetzen, z. B.
-  <h2>Hilfe</h2>
-  <div class="frage" data-bild="NAME">Text der Frage</div>
-  -->
+ <h2>Hilfe</h2>
+
+  <div class="frage" data-bild="papier">
+    <span class="text">Wo ist das Papier zum Nachfüllen?</span>
+    <button class="vorlesen" type="button" aria-label="Vorlesen" data-ton="frage_papier"></button>
+  </div>
+  <div class="frage" data-bild="kopierbereich">
+    <span class="text">So soll der Kopierbereich aussehen.</span>
+    <button class="vorlesen" type="button" aria-label="Vorlesen" data-ton="frage_kopierbereich"></button>
+  </div>
+  <div class="frage" data-bild="laptopschrank">
+    <span class="text">Wo ist der Laptop/Tablet Schrank?</span>
+    <button class="vorlesen" type="button" aria-label="Vorlesen" data-ton="frage_laptopschrank"></button>
+  </div>
 
   <footer>
     <button class="link" id="lehrer-link" type="button">Lehrer-Liste</button>

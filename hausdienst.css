@@ -1,0 +1,224 @@
+/* ============================================================
+   HAUSDIENST – gemeinsames Aussehen für alle Hausdienst-Seiten
+   Änderungen hier gelten für ALLE Seiten.
+   ============================================================ */
+
+/* ===== DESIGN: Hier Farben, Schrift und Größen ändern ===== */
+:root {
+  --schrift: Verdana, Arial, sans-serif;
+  /* Schriftgröße passt sich dem Bildschirm an: min. 17px (Handy), max. 22px (iPad) */
+  --textgroesse: clamp(17px, 1.6vw + 12px, 22px);
+
+  --farbe-hintergrund: #f4f1ea;   /* Seite, falls das Hintergrundbild fehlt */
+  --farbe-karte: #ffffff;         /* weiße Kästen */
+  --farbe-text: #000000;
+  --farbe-akzent: #2e6f9e;        /* Knöpfe und Fragezeichen */
+  --farbe-erledigt: #3a8f4c;      /* abgehakte Aufgaben */
+  --farbe-gesperrt: #b9b9b9;      /* Weiter-Knopf, solange nicht alles erledigt ist */
+  --rahmen: 3px solid #000000;    /* Rahmen der weißen Kästen */
+
+  --ecken: 12px;                  /* Rundung der Kästen */
+  --kaestchen: 36px;              /* Größe der Abhak-Kreise */
+  --pixelbild: 64px;              /* Größe des Piktogramms oben */
+
+  /* Hintergrundbild (Datei im Ordner "Bilder") */
+  --hintergrundbild: url("Bilder/hintergrund.png");
+}
+
+/* ===== Ab hier muss normalerweise nichts geändert werden ===== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 16px;
+  background: var(--farbe-hintergrund);
+  color: var(--farbe-text);
+  font-family: var(--schrift);
+  font-size: var(--textgroesse);
+  line-height: 1.4;
+  -webkit-text-size-adjust: 100%;   /* iPhone/iPad vergrößern Text im Querformat nicht selbst */
+}
+/* Hintergrundbild (wird wiederholt und bleibt beim Scrollen stehen) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--farbe-hintergrund) var(--hintergrundbild);
+}
+
+.seite { max-width: 900px; margin: 0 auto; }
+#unterschrift-seite, #lehrer-seite { display: none; }
+
+/* Kopfbereich: Titel links, Datum und Name rechts */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.titel { display: flex; align-items: center; gap: 12px; }
+#piktogramm svg { width: var(--pixelbild); height: var(--pixelbild); display: block; }
+h1 { margin: 0; font-size: 1.4em; }
+h2 { font-size: 1.1em; margin: 28px 0 10px; }
+
+.auswahl { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.auswahl label { font-size: 0.8em; display: flex; flex-direction: column; }
+select, input[type="date"] {
+  font: inherit;
+  font-size: max(16px, 1em);   /* unter 16px zoomt das iPhone beim Antippen hinein */
+  padding: 6px 8px;
+  border: var(--rahmen);
+  border-radius: 8px;
+  background: var(--farbe-karte);
+}
+
+/* Weiße Kästen (Aufgaben, Fragen, Unterschriftsfeld) */
+.aufgabe, .frage, #feld {
+  background: var(--farbe-karte);
+  border: var(--rahmen);
+  border-radius: var(--ecken);
+}
+
+/* Eine Aufgabe */
+.aufgabe {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.aufgabe label { flex: 1; display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
+.text { flex: 1; }
+.fall { display: block; margin-top: 6px; padding-left: 20px; text-indent: -14px; }
+.fall::before { content: "•  "; }
+
+/* Runder Abhak-Kreis */
+.aufgabe input {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  width: var(--kaestchen);
+  height: var(--kaestchen);
+  margin: 0;
+  border: var(--rahmen);
+  border-radius: 50%;
+  background: var(--farbe-karte) center / 70% no-repeat;
+  cursor: pointer;
+}
+/* Abgehakt: grüner Kreis mit weißem Häkchen, Kasten grün umrandet, Text blasser */
+.aufgabe input:checked {
+  background-color: var(--farbe-erledigt);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12l5 5L20 6' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E");
+}
+.aufgabe:has(input:checked) { border-color: var(--farbe-erledigt); }
+.aufgabe:has(input:checked) .text { opacity: 0.55; }
+
+/* Vorlese-Knopf (das Lautsprecher-Symbol wird im Script eingefügt) */
+.vorlesen {
+  background: none;
+  border: 2px solid #d9d4c7;
+  border-radius: 8px;
+  padding: 4px 6px;
+  line-height: 0;
+  cursor: pointer;
+}
+.vorlesen svg { width: 26px; height: 26px; }
+
+/* Hilfe-Fragen (kleiner als die Aufgaben) */
+.frage {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  font-size: 0.8em;
+  cursor: pointer;
+}
+.frage::before {               /* das blaue Fragezeichen */
+  content: "?";
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--farbe-akzent);
+  color: #fff;
+  font-weight: bold;
+  font-size: 1.3em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Großansicht: Bild über den ganzen Bildschirm, Tippen schließt */
+#grossbild {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.85);
+}
+#grossbild img { width: 100%; height: 100%; object-fit: contain; }
+
+/* Unterschriftsfeld */
+#feld { width: 100%; height: 250px; touch-action: none; }   /* touch-action: kein Scrollen beim Schreiben */
+
+/* Unten: Meldung und Knöpfe */
+footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 28px;
+}
+.meldung { font-weight: bold; display: none; }
+.knopf {
+  font: inherit;
+  font-weight: bold;
+  color: #fff;
+  background: var(--farbe-akzent);
+  border: none;
+  border-radius: var(--ecken);
+  padding: 14px 28px;
+  cursor: pointer;
+}
+.knopf:disabled { background: var(--farbe-gesperrt); cursor: not-allowed; }
+
+/* Unauffälliger Link "Lehrer-Liste" unten links */
+.link {
+  margin-right: auto;
+  font: inherit;
+  font-size: 0.6em;
+  color: var(--farbe-text);
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Tabelle der Lehrer-Liste */
+.tabellen-kasten {
+  overflow-x: auto;   /* breite Tabelle seitlich schieben */
+  margin-top: 16px;
+  background: var(--farbe-karte);
+  border: var(--rahmen);
+  border-radius: var(--ecken);
+}
+table { border-collapse: collapse; font-size: 0.7em; width: 100%; }
+th, td { padding: 6px 8px; border-bottom: 1px solid #ccc; text-align: left; white-space: nowrap; }
+
+/* ===== Handy (schmaler als 600px): kompakter, damit mehr Platz für den Text bleibt ===== */
+@media (max-width: 600px) {
+  :root { --kaestchen: 30px; --pixelbild: 48px; }
+  h1 { font-size: 1.2em; }
+  .auswahl { margin-left: 0; width: 100%; }
+  .auswahl label { flex: 1; }
+  .aufgabe { padding: 10px; gap: 8px; }
+  .aufgabe label { gap: 8px; }
+  .vorlesen { padding: 3px 4px; }
+  .vorlesen svg { width: 22px; height: 22px; }
+  .knopf { padding: 12px 20px; }
+}

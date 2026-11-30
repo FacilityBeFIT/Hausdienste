@@ -308,7 +308,7 @@
   </div>
 
   <div class="aufgabe">
-    <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
+    <button class="vorlesen" type="button" aria-label="Vorlesen" data-ton="spuele"></button>
     <label>
       <span class="text">Den Bereich rund um die Spüle sowie die Arbeitsflächen, Tabletts und das Fensterbrett sauber machen und trocken wischen.</span>
       <input type="checkbox">
@@ -316,7 +316,7 @@
   </div>
 
   <div class="aufgabe">
-    <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
+    <button class="vorlesen" type="button" aria-label="Vorlesen" data-ton="mikrowelle"></button>
     <label>
       <span class="text">Kontrollieren, ob die Mikrowelle sauber ist. Falls sie dreckig ist: gründlich reinigen.</span>
       <input type="checkbox">
@@ -334,10 +334,22 @@
   <!-- ===== HILFE ===== -->
   <h2>Hilfe</h2>
 
-  <div class="frage" data-bild="tabs">Wo sind die Tabs für den Geschirrspüler?</div>
-  <div class="frage" data-bild="besen">Wo sind Besen und Wischmopp?</div>
-  <div class="frage" data-bild="kueche">So soll die Küche sauber aussehen</div>
-  <div class="frage" data-bild="spuelgang">Kurzen Spülgang einschalten</div>
+  <div class="frage" data-bild="tabs">
+    <span class="text">Wo sind die Tabs für den Geschirrspüler?</span>
+    <button class="vorlesen" type="button" aria-label="Vorlesen" data-ton="frage_tabs"></button>
+  </div>
+  <div class="frage" data-bild="spuelgang">
+    <span class="text">Wie schalte ich den kurzen Spülgang ein?</span>
+    <button class="vorlesen" type="button" aria-label="Vorlesen" data-ton="frage_spuelgang"></button>
+  </div>
+  <div class="frage" data-bild="besen">
+    <span class="text">Wo sind Besen und Wischmopp?</span>
+    <button class="vorlesen" type="button" aria-label="Vorlesen" data-ton="frage_besen"></button>
+  </div>
+  <div class="frage" data-bild="kueche">
+    <span class="text">So soll die Küche sauber aussehen.</span>
+    <button class="vorlesen" type="button" aria-label="Vorlesen" data-ton="frage_kueche"></button>
+  </div>
 
   <footer>
     <button class="link" id="lehrer-link" type="button">Lehrer-Liste</button>
@@ -704,7 +716,14 @@ kueche: "Bilder/kuechesauber.gif",
 spuelgang: "Bilder/spuelgang.gif",  
   // Sprachaufnahmen für die Aufgaben
   geschirr: "Ton/kueche-6og-geschirr.mp3",
+  spuele: "Ton/kueche-6og-spuele.mp3",
+  mikrowelle: "Ton/kueche-6og-mikrowelle.mp3",
   boden: "Ton/kueche-6og-boden.mp3",
+  // Sprachaufnahmen für die Hilfe-Fragen
+  frage_tabs: "Ton/kueche-6og-frage-tabs.mp3",
+  frage_spuelgang: "Ton/kueche-6og-frage-spuelgang.mp3",
+  frage_besen: "Ton/kueche-6og-frage-besen.mp3",
+  frage_kueche: "Ton/kueche-6og-frage-kueche.mp3",
 };
 </script>
 </body>

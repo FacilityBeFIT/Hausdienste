@@ -13,6 +13,7 @@
   2. LISTEN_NAME im <script> bei "EINSTELLUNGEN" ändern (für jede Liste anders!).
   3. DESIGN:    Farben, Schrift, Größen im Abschnitt  :root { ... }  direkt unten.
   4. NAMEN:     bei <select id="name"> – eine Zeile <option> pro Name.
+                Das Feld "2. Name" übernimmt dieselben Namen automatisch.
   5. AUFGABEN:  Abschnitt "AUFGABEN" – einen <div class="aufgabe">-Block kopieren.
                 Hat eine Aufgabe Unterpunkte, steht der Titel in <strong>.
                 data-ton="..." = Name der Sprachaufnahme. Ohne Aufnahme: data-ton weglassen,
@@ -285,6 +286,9 @@
           <option>Preston</option>
         </select>
       </label>
+      <label>2. Name
+        <select id="name2"></select>   <!-- Namen kommen automatisch aus dem Feld "Name" -->
+      </label>
     </div>
   </header>
 
@@ -432,6 +436,8 @@ var PIXELFARBEN = {
 
 var datumFeld   = document.getElementById("datum");
 var nameFeld    = document.getElementById("name");
+var nameFeld2   = document.getElementById("name2");
+nameFeld2.innerHTML = nameFeld.innerHTML;   // 2. Name: dieselben Namen wie beim 1. Namen
 var weiterKnopf = document.getElementById("weiter");
 var kaestchen   = document.querySelectorAll(".aufgabe input");
 var grossbild   = document.getElementById("grossbild");
@@ -521,6 +527,14 @@ document.addEventListener("visibilitychange", pruefeNeuenTag);
 // --- Name merken ---
 nameFeld.value = lesen(LISTEN_NAME + "|name") || "";
 nameFeld.addEventListener("change", function () { schreiben(LISTEN_NAME + "|name", nameFeld.value); });
+nameFeld2.value = lesen(LISTEN_NAME + "|name2") || "";
+nameFeld2.addEventListener("change", function () { schreiben(LISTEN_NAME + "|name2", nameFeld2.value); });
+
+// Beide Namen für die Lehrer-Liste, z. B. "Angel + David"
+function namenText() {
+  var namen = [nameFeld.value, nameFeld2.value].filter(function (n) { return n; });
+  return namen.join(" + ") || "-";
+}
 
 // --- Vorlesen: Aufnahme abspielen, sonst Computerstimme ---
 function sprich(text) {
@@ -627,7 +641,7 @@ document.getElementById("speichern").addEventListener("click", function () {
   var eintrag = [
     d[2] + "." + d[1] + "." + d[0],
     zweistellig(jetzt.getHours()) + ":" + zweistellig(jetzt.getMinutes()),
-    nameFeld.value || "-"
+    namenText()
   ];
   kaestchen.forEach(function (k) { eintrag.push(k.checked ? "erledigt" : "offen"); });
   eintrag.push(unterschrieben ? "vorhanden" : "fehlt");
@@ -674,6 +688,8 @@ function neueRunde() {
   speichereHaekchen();
   nameFeld.value = "";
   schreiben(LISTEN_NAME + "|name", "");
+  nameFeld2.value = "";
+  schreiben(LISTEN_NAME + "|name2", "");
   leereFeld();
   sperreUnterschriftKnoepfe(false);
   zeige("unterschrift-seite", false);

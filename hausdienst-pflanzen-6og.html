@@ -445,9 +445,14 @@ document.getElementById("piktogramm").innerHTML =
   '<svg viewBox="0 0 ' + PIXELBILD[0].length + ' ' + PIXELBILD.length + '" shape-rendering="crispEdges">' + pixel + '</svg>';
 
 // --- Datum (heute eintragen; leeres Feld wird wieder auf heute gesetzt) ---
-function setzeHeute() {
+var autoDatum;   // das zuletzt automatisch eingetragene Datum
+function heuteText() {
   var heute = new Date();
-  datumFeld.value = heute.getFullYear() + "-" + zweistellig(heute.getMonth() + 1) + "-" + zweistellig(heute.getDate());
+  return heute.getFullYear() + "-" + zweistellig(heute.getMonth() + 1) + "-" + zweistellig(heute.getDate());
+}
+function setzeHeute() {
+  autoDatum = heuteText();
+  datumFeld.value = autoDatum;
 }
 setzeHeute();
 
@@ -479,29 +484,46 @@ datumFeld.addEventListener("change", function () {
   if (!datumFeld.value) setzeHeute();
   ladeHaekchen();
 });
+// Neuer Tag (z. B. iPad über Nacht offen): auf heute umstellen,
+// außer jemand hat absichtlich ein anderes Datum gewählt
+function pruefeNeuenTag() {
+  if (datumFeld.value === autoDatum && heuteText() !== autoDatum) {
+    setzeHeute();
+    ladeHaekchen();
+  }
+}
+setInterval(pruefeNeuenTag, 60000);   // jede Minute
+document.addEventListener("visibilitychange", pruefeNeuenTag);
 
 // --- Name merken ---
 nameFeld.value = lesen(LISTEN_NAME + "|name") || "";
 nameFeld.addEventListener("change", function () { schreiben(LISTEN_NAME + "|name", nameFeld.value); });
 
 // --- Vorlesen: Aufnahme abspielen, sonst Computerstimme ---
+function sprich(text) {
+  if (!window.speechSynthesis) return;
+  var sprache = new SpeechSynthesisUtterance(text);
+  sprache.lang = "de-DE";
+  sprache.rate = 0.9;   // etwas langsamer sprechen
+  speechSynthesis.speak(sprache);
+}
 document.querySelectorAll(".vorlesen").forEach(function (knopf) {
   if (!VORLESEN_AN) { knopf.style.display = "none"; return; }
   knopf.innerHTML = VORLESE_SYMBOL;
-  knopf.addEventListener("click", function () {
+  knopf.addEventListener("click", function (e) {
+    e.stopPropagation();   // bei Fragen: nur vorlesen, kein Bild öffnen
     aufnahme.pause();
     if (window.speechSynthesis) speechSynthesis.cancel();
 
+    var text = knopf.parentElement.querySelector(".text").innerText;
     var ton = MEDIEN[knopf.dataset.ton];
-    if (ton) {
-      aufnahme.src = ton;
-      aufnahme.play();
-    } else if (window.speechSynthesis) {
-      var sprache = new SpeechSynthesisUtterance(knopf.parentElement.querySelector(".text").innerText);
-      sprache.lang = "de-DE";
-      sprache.rate = 0.9;   // etwas langsamer sprechen
-      speechSynthesis.speak(sprache);
-    }
+    if (!ton) { sprich(text); return; }
+    aufnahme.src = ton;
+    aufnahme.play().catch(function (fehler) {
+      // Aufnahme fehlt oder lädt nicht: Computerstimme liest vor
+      // (AbortError = nur unterbrochen, weil ein anderer Knopf gedrückt wurde)
+      if (fehler.name !== "AbortError") sprich(text);
+    });
   });
 });
 
@@ -571,7 +593,12 @@ function kopfzeile() {
 }
 
 // "Speichern": neuen Eintrag an die Liste anhängen
+// Sperrt die Knöpfe der Unterschrift-Seite (damit nicht doppelt gespeichert wird)
+function sperreUnterschriftKnoepfe(gesperrt) {
+  document.querySelectorAll("#unterschrift-seite .knopf").forEach(function (k) { k.disabled = gesperrt; });
+}
 document.getElementById("speichern").addEventListener("click", function () {
+  sperreUnterschriftKnoepfe(true);
   var d = datumFeld.value.split("-");   // aus 2026-11-05 wird 05.11.2026
   var jetzt = new Date();
   var eintrag = [
@@ -625,6 +652,7 @@ function neueRunde() {
   nameFeld.value = "";
   schreiben(LISTEN_NAME + "|name", "");
   leereFeld();
+  sperreUnterschriftKnoepfe(false);
   zeige("unterschrift-seite", false);
   zeige("listen-seite", true);
   window.scrollTo(0, 0);

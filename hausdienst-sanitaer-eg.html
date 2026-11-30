@@ -297,7 +297,9 @@
   <div class="aufgabe">
     <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
     <label>
-      <span class="text">Klopapier in allen WCs nachfüllen</span>
+      <span class="text">Seife in den Seifenspendern nachfüllen: 
+        - Im Schüler:innen-WC. 
+        - Im Mitarbeiter:innen-WC. </span>
       <input type="checkbox">
     </label>
   </div>
@@ -305,7 +307,7 @@
   <div class="aufgabe">
     <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
     <label>
-      <span class="text">3 Klopapierrollen Reserve auf den Papierspender neben dem Waschbecken</span>
+      <span class="text">Alle Waschbecken sauber wischen. </span>
       <input type="checkbox">
     </label>
   </div>
@@ -313,7 +315,7 @@
   <div class="aufgabe">
     <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
     <label>
-      <span class="text">Papiertücher nachfüllen</span>
+      <span class="text">Klopapier in allen WCs nachfüllen & 3 Klopapierrollen Reserve auf den Papierspender neben dem Waschbecken stellen  </span>
       <input type="checkbox">
     </label>
   </div>
@@ -321,7 +323,9 @@
   <div class="aufgabe">
     <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
     <label>
-      <span class="text">Seife in den Seifenspendern nachfüllen</span>
+      <span class="text">Papiertücher nachfüllen: 
+        - Im Schüler:innen-WC. 
+        - Im Mitarbeiter:innen-WC. </span>
       <input type="checkbox">
     </label>
   </div>
@@ -329,24 +333,28 @@
   <div class="aufgabe">
     <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
     <label>
-      <span class="text">Waschbecken sauber wischen</span>
+      <span class="text">In beiden WC's Papierfutzel vom Boden aufheben und wegschmeißen. Wenn nötig, mit dem Wisch-Mopp reinigen </span>
       <input type="checkbox">
     </label>
   </div>
 
-  <div class="aufgabe">
-    <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
-    <label>
-      <span class="text">Boden mit dem Wisch-Mopp reinigen</span>
-      <input type="checkbox">
-    </label>
-  </div>
 
   <!-- ===== HILFE ===== -->
-  <!-- Noch keine Hilfe-Fragen. Zum Einfügen: Überschrift und Fragen wieder einsetzen, z. B.
   <h2>Hilfe</h2>
-  <div class="frage" data-bild="NAME">Text der Frage</div>
-  -->
+
+   <div class="frage" data-bild="spender_oeffnen">
+    <span class="text">Wie öffne ich die Fächer für Papiertücher- und Klopapierspender?</span>
+    <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
+  </div>
+  <div class="frage" data-bild="seifenspender">
+    <span class="text">Wie befülle ich den Seifenspender?</span>
+    <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
+  </div>
+  <div class="frage" data-bild="nachfuellen">
+    <span class="text">Wo sind Klopapier, Papiertücher und die Seife zum Nachfüllen?</span>
+    <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
+  </div>
+
 
   <footer>
     <button class="link" id="lehrer-link" type="button">Lehrer-Liste</button>
@@ -703,8 +711,10 @@ function neueRunde() {
      ============================================================ -->
 <script>
 var MEDIEN = {
-  // Noch keine Bilder oder Sprachaufnahmen. Beispiel:
-  // tabs: "data:image/jpeg;base64,...",
+  // Bilder für die Hilfe-Fragen (noch keine Bilder – Zeile einschalten: // am Anfang entfernen)
+  // seifenspender: "Bilder/DATEINAME",
+  // nachfuellen: "Bilder/DATEINAME",
+  // spender_oeffnen: "Bilder/DATEINAME",
 };
 </script>
 </body>

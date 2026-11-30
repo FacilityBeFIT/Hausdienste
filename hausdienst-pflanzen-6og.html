@@ -296,7 +296,7 @@
   <h2>Aufgaben</h2>
 
   <div class="aufgabe">
-    <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
+    <button class="vorlesen" type="button" aria-label="Vorlesen" data-ton="giesskanne_aufgabe"></button>
     <label>
       <span class="text">Gießkanne aus der Küche holen und am Schüler:innen-Waschbecken mit Wasser befüllen.</span>
       <input type="checkbox">
@@ -304,7 +304,7 @@
   </div>
 
   <div class="aufgabe">
-    <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
+    <button class="vorlesen" type="button" aria-label="Vorlesen" data-ton="giessen_aufgabe"></button>
     <label>
       <span class="text">In jedem Raum die Pflanzen vorsichtig (WENIG) gießen.</span>
       <input type="checkbox">
@@ -312,7 +312,7 @@
   </div>
 
   <div class="aufgabe">
-    <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
+    <button class="vorlesen" type="button" aria-label="Vorlesen" data-ton="blaetter_aufgabe"></button>
     <label>
       <span class="text">Tote, abgefallene Blätter und Pflanzenteile in den Restmüll entsorgen.</span>
       <input type="checkbox">
@@ -320,7 +320,7 @@
   </div>
 
   <div class="aufgabe">
-    <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
+    <button class="vorlesen" type="button" aria-label="Vorlesen" data-ton="boden"></button>
     <label>
       <span class="text">Den Boden im Schüler:innen-WC (wenn nötig) mit dem Wisch-Mopp trocken wischen.</span>
       <input type="checkbox">
@@ -332,15 +332,15 @@
 
     <div class="frage" data-bild="giesskanne">
     <span class="text">Wo ist die Gießkanne?</span>
-    <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
+    <button class="vorlesen" type="button" aria-label="Vorlesen" data-ton="frage_giesskanne"></button>
   </div>
   <div class="frage" data-bild="giessen">
     <span class="text">Vorsichtig gießen?</span>
-    <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
+    <button class="vorlesen" type="button" aria-label="Vorlesen" data-ton="frage_giessen"></button>
   </div>
   <div class="frage" data-bild="blaetter">
     <span class="text">Was sind tote, abgefallene Blätter?</span>
-    <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
+    <button class="vorlesen" type="button" aria-label="Vorlesen" data-ton="frage_blaetter"></button>
   </div>
 
 
@@ -703,6 +703,15 @@ var MEDIEN = {
   giessen: "Bilder/uebergiessen.gif",
   // blaetter: "Bilder/DATEINAME",
   // giesskanne: "Bilder/DATEINAME",
+  // Sprachaufnahmen für die Aufgaben
+  giesskanne_aufgabe: "Ton/pflanzen-6og-giesskanne.mp3",   // nur diese ist je Stockwerk anders
+  giessen_aufgabe: "Ton/pflanzen-giessen.mp3",
+  blaetter_aufgabe: "Ton/pflanzen-blaetter.mp3",
+  boden: "Ton/pflanzen-boden.mp3",
+  // Sprachaufnahmen für die Hilfe-Fragen
+  frage_giesskanne: "Ton/pflanzen-frage-giesskanne.mp3",
+  frage_giessen: "Ton/pflanzen-frage-giessen.mp3",
+  frage_blaetter: "Ton/pflanzen-frage-blaetter.mp3",
 };
 </script>
 </body>

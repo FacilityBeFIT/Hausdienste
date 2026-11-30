@@ -19,6 +19,7 @@
                 dann liest die Computerstimme vor.
   6. FRAGEN:    Abschnitt "HILFE" – einen <div class="frage">-Block kopieren.
                 data-bild="..." = Name des Bildes. Ein Bild darf mehrmals verwendet werden.
+                data-ton="..." beim Vorlese-Knopf = Name der Sprachaufnahme (wie bei Aufgaben).
   7. BILDER UND AUFNAHMEN: ganz unten bei "MEDIEN". Jeder Eintrag hat einen Namen
                 (z. B. tabs) und eine lange Zeichenkette. Statt der Zeichenkette geht auch
                 ein Dateiname, z. B.  tabs: "tabs.jpg",  (Datei im selben Ordner).
@@ -293,7 +294,7 @@
   <div class="aufgabe">
     <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
     <label>
-      <span class="text">Gießkannen aus der Garderobe holen und am Schüler:innen-Waschbecken mit Wasser befüllen</span>
+      <span class="text">Gießkannen aus dem Lager (Garderobe) holen und am Schüler:innen-Waschbecken mit Wasser befüllen</span>
       <input type="checkbox">
     </label>
   </div>
@@ -317,16 +318,26 @@
   <div class="aufgabe">
     <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
     <label>
-      <span class="text">Pflanzen im Gastro-Bereich gießen</span>
+      <span class="text">Falls der Boden im Schüler:innen-WC oder bei den Pflanzentöpfen nass geworden ist, trocken wischen. </span>
       <input type="checkbox">
     </label>
   </div>
 
   <!-- ===== HILFE ===== -->
-  <!-- Noch keine Hilfe-Fragen. Zum Einfügen: Überschrift und Fragen wieder einsetzen, z. B.
   <h2>Hilfe</h2>
-  <div class="frage" data-bild="NAME">Text der Frage</div>
-  -->
+
+  <div class="frage" data-bild="giessen">
+    <span class="text">Vorsichtig gießen?</span>
+    <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
+  </div>
+  <div class="frage" data-bild="blaetter">
+    <span class="text">Tote/ abgestorbene Blätter?</span>
+    <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
+  </div>
+  <div class="frage" data-bild="giesskanne">
+    <span class="text">Wo ist die Gießkanne?</span>
+    <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
+  </div>
 
   <footer>
     <button class="link" id="lehrer-link" type="button">Lehrer-Liste</button>
@@ -445,9 +456,14 @@ document.getElementById("piktogramm").innerHTML =
   '<svg viewBox="0 0 ' + PIXELBILD[0].length + ' ' + PIXELBILD.length + '" shape-rendering="crispEdges">' + pixel + '</svg>';
 
 // --- Datum (heute eintragen; leeres Feld wird wieder auf heute gesetzt) ---
-function setzeHeute() {
+var autoDatum;   // das zuletzt automatisch eingetragene Datum
+function heuteText() {
   var heute = new Date();
-  datumFeld.value = heute.getFullYear() + "-" + zweistellig(heute.getMonth() + 1) + "-" + zweistellig(heute.getDate());
+  return heute.getFullYear() + "-" + zweistellig(heute.getMonth() + 1) + "-" + zweistellig(heute.getDate());
+}
+function setzeHeute() {
+  autoDatum = heuteText();
+  datumFeld.value = autoDatum;
 }
 setzeHeute();
 
@@ -479,29 +495,46 @@ datumFeld.addEventListener("change", function () {
   if (!datumFeld.value) setzeHeute();
   ladeHaekchen();
 });
+// Neuer Tag (z. B. iPad über Nacht offen): auf heute umstellen,
+// außer jemand hat absichtlich ein anderes Datum gewählt
+function pruefeNeuenTag() {
+  if (datumFeld.value === autoDatum && heuteText() !== autoDatum) {
+    setzeHeute();
+    ladeHaekchen();
+  }
+}
+setInterval(pruefeNeuenTag, 60000);   // jede Minute
+document.addEventListener("visibilitychange", pruefeNeuenTag);
 
 // --- Name merken ---
 nameFeld.value = lesen(LISTEN_NAME + "|name") || "";
 nameFeld.addEventListener("change", function () { schreiben(LISTEN_NAME + "|name", nameFeld.value); });
 
 // --- Vorlesen: Aufnahme abspielen, sonst Computerstimme ---
+function sprich(text) {
+  if (!window.speechSynthesis) return;
+  var sprache = new SpeechSynthesisUtterance(text);
+  sprache.lang = "de-DE";
+  sprache.rate = 0.9;   // etwas langsamer sprechen
+  speechSynthesis.speak(sprache);
+}
 document.querySelectorAll(".vorlesen").forEach(function (knopf) {
   if (!VORLESEN_AN) { knopf.style.display = "none"; return; }
   knopf.innerHTML = VORLESE_SYMBOL;
-  knopf.addEventListener("click", function () {
+  knopf.addEventListener("click", function (e) {
+    e.stopPropagation();   // bei Fragen: nur vorlesen, kein Bild öffnen
     aufnahme.pause();
     if (window.speechSynthesis) speechSynthesis.cancel();
 
+    var text = knopf.parentElement.querySelector(".text").innerText;
     var ton = MEDIEN[knopf.dataset.ton];
-    if (ton) {
-      aufnahme.src = ton;
-      aufnahme.play();
-    } else if (window.speechSynthesis) {
-      var sprache = new SpeechSynthesisUtterance(knopf.parentElement.querySelector(".text").innerText);
-      sprache.lang = "de-DE";
-      sprache.rate = 0.9;   // etwas langsamer sprechen
-      speechSynthesis.speak(sprache);
-    }
+    if (!ton) { sprich(text); return; }
+    aufnahme.src = ton;
+    aufnahme.play().catch(function (fehler) {
+      // Aufnahme fehlt oder lädt nicht: Computerstimme liest vor
+      // (AbortError = nur unterbrochen, weil ein anderer Knopf gedrückt wurde)
+      if (fehler.name !== "AbortError") sprich(text);
+    });
   });
 });
 
@@ -571,7 +604,12 @@ function kopfzeile() {
 }
 
 // "Speichern": neuen Eintrag an die Liste anhängen
+// Sperrt die Knöpfe der Unterschrift-Seite (damit nicht doppelt gespeichert wird)
+function sperreUnterschriftKnoepfe(gesperrt) {
+  document.querySelectorAll("#unterschrift-seite .knopf").forEach(function (k) { k.disabled = gesperrt; });
+}
 document.getElementById("speichern").addEventListener("click", function () {
+  sperreUnterschriftKnoepfe(true);
   var d = datumFeld.value.split("-");   // aus 2026-11-05 wird 05.11.2026
   var jetzt = new Date();
   var eintrag = [
@@ -625,6 +663,7 @@ function neueRunde() {
   nameFeld.value = "";
   schreiben(LISTEN_NAME + "|name", "");
   leereFeld();
+  sperreUnterschriftKnoepfe(false);
   zeige("unterschrift-seite", false);
   zeige("listen-seite", true);
   window.scrollTo(0, 0);
@@ -643,8 +682,10 @@ function neueRunde() {
      ============================================================ -->
 <script>
 var MEDIEN = {
-  // Noch keine Bilder oder Sprachaufnahmen. Beispiel:
-  // tabs: "data:image/jpeg;base64,...",
+  // Bilder für die Hilfe-Fragen (noch keine Bilder – Zeile einschalten: // am Anfang entfernen)
+  giessen: "Bilder/uebergiessen.gif",
+  // blaetter: "Bilder/DATEINAME",
+  // giesskanne: "Bilder/DATEINAME",
 };
 </script>
 </body>

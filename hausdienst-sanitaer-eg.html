@@ -295,7 +295,7 @@
   <h2>Aufgaben</h2>
 
   <div class="aufgabe">
-    <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
+    <button class="vorlesen" type="button" aria-label="Vorlesen" data-ton="seife"></button>
     <label>
       <span class="text">
         <strong>Seife in den Seifen-Spendern nachfüllen:</strong>
@@ -307,7 +307,7 @@
   </div>
 
   <div class="aufgabe">
-    <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
+    <button class="vorlesen" type="button" aria-label="Vorlesen" data-ton="papiertuecher"></button>
     <label>
       <span class="text">
         <strong>Papier-Tücher nachfüllen:</strong>
@@ -319,7 +319,7 @@
   </div>
 
   <div class="aufgabe">
-    <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
+    <button class="vorlesen" type="button" aria-label="Vorlesen" data-ton="waschbecken"></button>
     <label>
       <span class="text">Alle Waschbecken sauber wischen.</span>
       <input type="checkbox">
@@ -327,7 +327,7 @@
   </div>
 
     <div class="aufgabe">
-    <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
+    <button class="vorlesen" type="button" aria-label="Vorlesen" data-ton="boden"></button>
     <label>
       <span class="text">In beiden WCs Papier-Reste vom Boden aufheben und in den Mist-Kübel werfen. Wenn nötig, den Boden mit dem Wisch-Mopp reinigen.</span>
       <input type="checkbox">
@@ -336,7 +336,7 @@
 
 
   <div class="aufgabe">
-    <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
+    <button class="vorlesen" type="button" aria-label="Vorlesen" data-ton="klopapier"></button>
     <label>
       <span class="text">Klopapier in allen WCs nachfüllen.<br>3 Klopapier-Rollen als Reserve auf den Papier-Spender neben dem Waschbecken stellen.</span>
       <input type="checkbox">
@@ -349,19 +349,19 @@
 
   <div class="frage" data-bild="nachfuellen">
     <span class="text">Wo sind Klopapier, Papier-Tücher und Seife zum Nachfüllen?</span>
-    <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
+    <button class="vorlesen" type="button" aria-label="Vorlesen" data-ton="frage_nachfuellen"></button>
   </div>
   <div class="frage" data-bild="seifenspender">
     <span class="text">Was sind die Seifen-Spender?</span>
-    <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
+    <button class="vorlesen" type="button" aria-label="Vorlesen" data-ton="frage_seifenspender"></button>
   </div>
   <div class="frage" data-bild="spender_oeffnen">
     <span class="text">Wie öffne ich die Papier-Tücher-Spender und die Klopapier-Spender?</span>
-    <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
+    <button class="vorlesen" type="button" aria-label="Vorlesen" data-ton="frage_spender_oeffnen"></button>
   </div>
   <div class="frage" data-bild="wischmopp">
     <span class="text">Wo ist der Wisch-Mopp?</span>
-    <button class="vorlesen" type="button" aria-label="Vorlesen"></button>
+    <button class="vorlesen" type="button" aria-label="Vorlesen" data-ton="frage_wischmopp"></button>
   </div>
 
   <footer>
@@ -724,6 +724,17 @@ var MEDIEN = {
   // nachfuellen: "Bilder/DATEINAME",
   // spender_oeffnen: "Bilder/DATEINAME",
   // wischmopp: "Bilder/DATEINAME",
+  // Sprachaufnahmen für die Aufgaben (gleich für EG und 6. Stock)
+  seife: "Ton/sanitaer-seife.mp3",
+  papiertuecher: "Ton/sanitaer-papiertuecher.mp3",
+  waschbecken: "Ton/sanitaer-waschbecken.mp3",
+  boden: "Ton/sanitaer-boden.mp3",
+  klopapier: "Ton/sanitaer-klopapier.mp3",
+  // Sprachaufnahmen für die Hilfe-Fragen
+  frage_nachfuellen: "Ton/sanitaer-frage-nachfuellen.mp3",
+  frage_seifenspender: "Ton/sanitaer-frage-seifenspender.mp3",
+  frage_spender_oeffnen: "Ton/sanitaer-frage-spender-oeffnen.mp3",
+  frage_wischmopp: "Ton/sanitaer-frage-wischmopp.mp3",
 };
 </script>
 </body>
